@@ -22,6 +22,7 @@
 | P1 | 면접 TOP 50 말하기 워크북과 퀴즈 | JSON 50문항, 반복 퀴즈, 채점표 완료 |
 | P1 | 12주 학습 경로와 최종 프로젝트 | `book/00-learning-guide.md` 완료 |
 | P1 | 원본 주제 커버리지 누락 검사 | PDF ID 006~129 + 면접 1~50 전부 매핑 |
+| P1 | 비공개 GitHub 게시 | `hyscodebase/CS101`, `main` 브랜치 게시 완료 |
 | P2 | 선택 도구(Docker, MySQL, MongoDB, Redis, Wireshark) 확장 가이드 | 핵심 코스 완료 후 보강 |
 | P2 | 학습자가 제출할 빈칸형 과제/자동 채점 확대 | 핵심 코스 완료 후 보강 |
 
