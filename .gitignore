@@ -1,0 +1,16 @@
+.DS_Store
+*.pdf
+tmp/
+build/
+**/build/
+evaluation/*.json
+__pycache__/
+*.py[cod]
+*.o
+*.out
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+.idea/
+.vscode/
