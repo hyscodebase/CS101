@@ -1,16 +1,70 @@
+# Operating-system metadata
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# Local extraction, temporary files, logs, and generated reports
 *.pdf
 tmp/
+temp/
+evaluation/
+.cache/
+*.tmp
+*.temp
+*.log
+*.bak
+
+# Build and compiled artifacts
 build/
 **/build/
-evaluation/*.json
+dist/
+out/
+*.o
+*.obj
+*.a
+*.out
+*.exe
+*.so
+*.dylib
+*.dll
+*.dSYM/
+
+# Python caches and local environments
 __pycache__/
 *.py[cod]
-*.o
-*.out
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+
+# Local databases and dependency caches
 *.db
 *.sqlite
 *.sqlite3
-.venv/
+node_modules/
+*.egg-info/
+coverage/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Editors and personal workspace settings
 .idea/
 .vscode/
+.history/
+*.swp
+*.swo
+*~
