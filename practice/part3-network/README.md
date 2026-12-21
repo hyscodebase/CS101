@@ -1,6 +1,8 @@
-# Part 3 네트워크 실습
+# Part 3. 네트워크 실습
 
-이 디렉터리는 Part 3의 34개 PDF(059~092)를 읽고 핵심 개념을 직접 확인할 수 있도록 다시 설계한 초급 실습 모음입니다. 원문 문장을 옮긴 요약본이 아니라, 합성 데이터와 localhost 통신으로 원리를 재현하는 독립적인 학습 자료입니다.
+[코스 지도](../../README.md) · [네트워크 전자책](../../book/03-network.md)
+
+이 디렉터리는 Part 3의 34개 PDF(059–092)를 읽고 핵심 개념을 직접 확인할 수 있도록 다시 설계한 초급 실습 모음입니다. 원문 문장을 옮긴 요약본이 아니라, 합성 데이터와 localhost 통신으로 원리를 재현하는 독립적인 학습 자료입니다.
 
 ## 개념
 
@@ -23,24 +25,23 @@
 
 ## 실행
 
-- Python 3.9 이상을 권장합니다.
+- Python 3.10 이상을 권장합니다.
 - 외부 패키지는 필요하지 않습니다.
 - 저장소 루트에서 각 파일을 실행합니다.
 
-~~~bash
+```bash
 python3 practice/part3-network/01-foundations/encapsulation_lab.py
-~~~
+```
 
-각 하위 README의 순서대로 실행한 뒤, 출력에 적힌 값을 먼저 예측하고 실제 결과와 비교하세요.
+각 실습 안내를 읽고 출력값을 먼저 예측한 뒤, 코드를 실행해 결과와 비교하세요.
 
 ## 권장 학습 순서
 
-1. [01-foundations](01-foundations/README.md): 네트워크, 프로토콜, 계층, 캡슐화, 성능, 안전한 패킷 분석
-2. [02-link-layer](02-link-layer/README.md): Ethernet, CSMA/CD, 학습 스위치, VLAN
-3. [03-internet-layer](03-internet-layer/README.md): IPv4/IPv6, ARP, ICMP, 서브넷, 주소 분류, 라우팅
-4. [04-transport-layer](04-transport-layer/README.md): 포트, TCP/UDP, 상태, 재전송, 흐름·혼잡 제어
-5. [05-application-layer](05-application-layer/README.md): DNS, URI, 웹 계층, HTTP, 캐시, 쿠키, 협상, 로드 밸런싱, nginx
-6. [전자책 3장](../../book/03-network.md): 실습 전후에 읽으며 개념을 연결합니다.
+1. [네트워크 기초](01-foundations/README.md): 네트워크, 프로토콜, 계층, 캡슐화, 성능, 안전한 패킷 분석
+2. [링크 계층](02-link-layer/README.md): Ethernet, CSMA/CD, 학습 스위치, VLAN
+3. [인터넷 계층](03-internet-layer/README.md): IPv4/IPv6, ARP, ICMP, 서브넷, 주소 분류, 라우팅
+4. [전송 계층](04-transport-layer/README.md): 포트, TCP/UDP, 상태, 재전송, 흐름·혼잡 제어
+5. [응용 계층](05-application-layer/README.md): DNS, URI, 웹 계층, HTTP, 캐시, 쿠키, 협상, 로드 밸런싱, nginx
 
 ## 실습 목록
 
@@ -59,39 +60,39 @@ python3 practice/part3-network/01-foundations/encapsulation_lab.py
 | ID | 원본 주제 | 연결 학습 자료와 실습 |
 |---:|---|---|
 | 059 | 네트워크 개관 | 전자책 1절, 01 README |
-| 060 | 프로토콜과 캡슐화 | encapsulation_lab.py |
-| 061 | Wireshark | safe_packet_parser.py, 안전 원칙 |
-| 062 | 네트워크 성능 | performance_lab.py |
-| 063 | Ethernet | ethernet_frame.py |
-| 064 | 허브와 CSMA/CD | csma_cd_sim.py |
-| 065 | 스위치와 VLAN | learning_switch.py, vlan_switch.py |
-| 066 | IPv4와 IPv6 | ip_address_lab.py |
-| 067 | ARP | arp_cache.py |
-| 068 | ICMP | icmp_packet.py |
-| 069 | IP·ARP·ICMP 패킷 분석 | safe_packet_parser.py, icmp_packet.py |
-| 070 | IP 주소와 CIDR | subnet_lab.py |
-| 071 | IP 주소 분류 | address_classification.py |
-| 072 | 라우팅 | routing_table.py |
-| 073 | 포트 | ports_lab.py |
-| 074 | 포트 확인 | ports_lab.py의 실제 동적 포트 관찰 |
-| 075 | TCP와 UDP | tcp_roundtrip.py, udp_roundtrip.py |
-| 076 | TCP·UDP 패킷 분석 | tcp_header.py, safe_packet_parser.py |
-| 077 | TCP 연결 | tcp_roundtrip.py, tcp_state_machine.py |
-| 078 | TCP 상태 | tcp_state_machine.py |
-| 079 | TCP 재전송 | retransmission_lab.py |
-| 080 | 흐름·혼잡 제어 | flow_congestion.py |
-| 081 | DNS | dns_lab.py |
-| 082 | URI·URL·URN | uri_lab.py |
-| 083 | 웹 서버와 애플리케이션 서버 | web_server_layers.py |
-| 084 | HTTP 특성 | web_server_layers.py, 전자책 5절 |
-| 085 | HTTP 메시지 | http_message.py |
-| 086 | HTTP 헤더 | http_message.py |
-| 087 | HTTP 요청·응답 관찰 | web_server_layers.py |
-| 088 | HTTP 캐시 | cache_etag.py |
-| 089 | 쿠키와 세션 | cookie_session.py |
-| 090 | 콘텐츠 협상 | content_negotiation.py |
-| 091 | 로드 밸런싱 | load_balancer.py |
-| 092 | nginx 로드 밸런싱 | nginx-safe.conf, 05 README |
+| 060 | 프로토콜과 캡슐화 | [`encapsulation_lab.py`](01-foundations/encapsulation_lab.py) |
+| 061 | Wireshark | [`safe_packet_parser.py`](01-foundations/safe_packet_parser.py), 안전 원칙 |
+| 062 | 네트워크 성능 | [`performance_lab.py`](01-foundations/performance_lab.py) |
+| 063 | Ethernet | [`ethernet_frame.py`](02-link-layer/ethernet_frame.py) |
+| 064 | 허브와 CSMA/CD | [`csma_cd_sim.py`](02-link-layer/csma_cd_sim.py) |
+| 065 | 스위치와 VLAN | [`learning_switch.py`](02-link-layer/learning_switch.py), [`vlan_switch.py`](02-link-layer/vlan_switch.py) |
+| 066 | IPv4와 IPv6 | [`ip_address_lab.py`](03-internet-layer/ip_address_lab.py) |
+| 067 | ARP | [`arp_cache.py`](03-internet-layer/arp_cache.py) |
+| 068 | ICMP | [`icmp_packet.py`](03-internet-layer/icmp_packet.py) |
+| 069 | IP·ARP·ICMP 패킷 분석 | [`safe_packet_parser.py`](01-foundations/safe_packet_parser.py), [`icmp_packet.py`](03-internet-layer/icmp_packet.py) |
+| 070 | IP 주소와 CIDR | [`subnet_lab.py`](03-internet-layer/subnet_lab.py) |
+| 071 | IP 주소 분류 | [`address_classification.py`](03-internet-layer/address_classification.py) |
+| 072 | 라우팅 | [`routing_table.py`](03-internet-layer/routing_table.py) |
+| 073 | 포트 | [`ports_lab.py`](04-transport-layer/ports_lab.py) |
+| 074 | 포트 확인 | [`ports_lab.py`](04-transport-layer/ports_lab.py)의 실제 동적 포트 관찰 |
+| 075 | TCP와 UDP | [`tcp_roundtrip.py`](04-transport-layer/tcp_roundtrip.py), [`udp_roundtrip.py`](04-transport-layer/udp_roundtrip.py) |
+| 076 | TCP·UDP 패킷 분석 | [`tcp_header.py`](04-transport-layer/tcp_header.py), [`safe_packet_parser.py`](01-foundations/safe_packet_parser.py) |
+| 077 | TCP 연결 | [`tcp_roundtrip.py`](04-transport-layer/tcp_roundtrip.py), [`tcp_state_machine.py`](04-transport-layer/tcp_state_machine.py) |
+| 078 | TCP 상태 | [`tcp_state_machine.py`](04-transport-layer/tcp_state_machine.py) |
+| 079 | TCP 재전송 | [`retransmission_lab.py`](04-transport-layer/retransmission_lab.py) |
+| 080 | 흐름·혼잡 제어 | [`flow_congestion.py`](04-transport-layer/flow_congestion.py) |
+| 081 | DNS | [`dns_lab.py`](05-application-layer/dns_lab.py) |
+| 082 | URI·URL·URN | [`uri_lab.py`](05-application-layer/uri_lab.py) |
+| 083 | 웹 서버와 애플리케이션 서버 | [`web_server_layers.py`](05-application-layer/web_server_layers.py) |
+| 084 | HTTP 특성 | [`web_server_layers.py`](05-application-layer/web_server_layers.py), 전자책 5절 |
+| 085 | HTTP 메시지 | [`http_message.py`](05-application-layer/http_message.py) |
+| 086 | HTTP 헤더 | [`http_message.py`](05-application-layer/http_message.py) |
+| 087 | HTTP 요청·응답 관찰 | [`web_server_layers.py`](05-application-layer/web_server_layers.py) |
+| 088 | HTTP 캐시 | [`cache_etag.py`](05-application-layer/cache_etag.py) |
+| 089 | 쿠키와 세션 | [`cookie_session.py`](05-application-layer/cookie_session.py) |
+| 090 | 콘텐츠 협상 | [`content_negotiation.py`](05-application-layer/content_negotiation.py) |
+| 091 | 로드 밸런싱 | [`load_balancer.py`](05-application-layer/load_balancer.py) |
+| 092 | nginx 로드 밸런싱 | [`nginx-safe.conf`](05-application-layer/nginx-safe.conf), 05 README |
 
 ## 관찰
 

@@ -1,5 +1,7 @@
 # 03. 0과 1로 데이터 표현하기
 
+[컴퓨터 구조 실습 목록](../README.md) · [전자책](../../../book/01-computer-architecture.md)
+
 ## 개념
 
 비트에는 스스로 의미가 없습니다. 같은 `11111111`도 부호 없는 255, 8비트 2의 보수의 -1, 혹은 파일의 한 바이트가 될 수 있습니다. 해석 규칙이 자료형입니다.
@@ -42,3 +44,7 @@ python3 practice/part1-computer-architecture/03-data-representation/encoding_lab
 - [ ] 정수 오버플로와 부동소수점 반올림 오차가 다른 현상임을 설명할 수 있다.
 - [ ] Unicode와 UTF-8을 같은 말로 쓰면 안 되는 이유를 설명할 수 있다.
 - [ ] “문자 수”와 “바이트 수”가 다를 수 있음을 실행으로 확인했다.
+
+---
+
+[← 명령어](../02-instructions/README.md) · [CPU →](../04-cpu/README.md)

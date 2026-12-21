@@ -1,16 +1,18 @@
 # 3부. 네트워크: 주소에서 웹 응답까지
 
+[전자책 목차](README.md) · [네트워크 실습](../practice/part3-network/README.md)
+
 네트워크를 공부할 때 가장 어려운 점은 용어가 많다는 사실보다, 같은 데이터가 계층마다 다른 이름과 주소를 가진다는 사실이다. 브라우저에서 주소를 입력하면 HTTP 메시지는 TCP 또는 QUIC에 실리고, IP 패킷이 되고, 현재 링크에서는 Ethernet 프레임이 된다. 목적지에서는 이 포장을 반대로 벗긴다.
 
-이 장은 Part 3의 34개 자료를 바탕으로 원리를 다시 구성한 초급 전자책이다. 원문을 대신하는 축약본이 아니라, [실습 코드](../practice/part3-network/README.md)를 이해하기 위한 독립적인 설명서다.
+이 장에서는 34개 자료에서 다룬 네트워크 개념을 패킷 분석과 로컬 통신 실습으로 확인한다.
 
 ## 이 장을 공부하는 법
 
 한 절을 읽은 뒤 연결된 코드를 실행하고 다음 세 문장을 직접 완성한다.
 
-1. 이 계층이 식별하는 대상은 ___이다.
-2. 이 계층의 헤더에서 꼭 보고 싶은 값은 ___이다.
-3. 이 계층에서 문제가 생기면 관찰할 현상은 ___이다.
+1. 이 계층이 식별하는 대상은 〔빈칸〕이다.
+2. 이 계층의 헤더에서 꼭 보고 싶은 값은 〔빈칸〕이다.
+3. 이 계층에서 문제가 생기면 관찰할 현상은 〔빈칸〕이다.
 
 네트워크는 암기 과목처럼 보이지만 실제로는 “누가, 누구에게, 어떤 규칙으로, 어느 경로를 통해, 얼마나 확실하게”를 반복해서 묻는 과목이다.
 
@@ -65,16 +67,16 @@ OSI 7계층은 개념을 세밀하게 나누고, TCP/IP 모델은 실제 인터�
 
 송신 측에서 응용 데이터에 TCP 헤더, IP 헤더, Ethernet 헤더가 차례로 붙는 것이 캡슐화다. 수신 측은 Ethernet 헤더를 읽고 벗긴 뒤 IP, TCP, 응용 데이터 순으로 올린다. 이를 역캡슐화라 한다.
 
-~~~
+```text
 응용 데이터
   -> [TCP header | 응용 데이터]
   -> [IP header | TCP header | 응용 데이터]
   -> [Ethernet header | IP header | TCP header | 응용 데이터 | FCS]
-~~~
+```
 
 “패킷”은 넓은 뜻의 데이터 단위로 흔히 쓰인다. 엄밀히 구분할 때는 Ethernet frame, IP packet 또는 datagram, TCP segment, UDP datagram이라고 부른다.
 
-실습: [encapsulation_lab.py](../practice/part3-network/01-foundations/encapsulation_lab.py)
+실습: [`encapsulation_lab.py`](../practice/part3-network/01-foundations/encapsulation_lab.py)
 
 ### 1.5 속도를 한 숫자로 말할 수 없는 이유
 
@@ -90,7 +92,7 @@ OSI 7계층은 개념을 세밀하게 나누고, TCP/IP 모델은 실제 인터�
 
 지연은 전파 지연, 전송 지연, 장비 처리 지연, 큐 대기 지연으로 나누어 생각할 수 있다. 대역폭을 늘려도 멀리 떨어진 두 지점의 전파 시간은 사라지지 않는다. 반대로 RTT가 짧아도 링크 용량이 작으면 큰 파일은 오래 걸린다.
 
-실습: [performance_lab.py](../practice/part3-network/01-foundations/performance_lab.py)
+실습: [`performance_lab.py`](../practice/part3-network/01-foundations/performance_lab.py)
 
 ### 1.6 패킷 분석의 안전선
 
@@ -106,7 +108,7 @@ OSI 7계층은 개념을 세밀하게 나누고, TCP/IP 모델은 실제 인터�
 
 와이어샤크 설치 자체가 다른 사람의 통신을 열람할 권한을 주는 것은 아니다. 이 저장소는 raw socket이나 실트래픽 캡처 없이 바이트 파싱을 연습한다.
 
-실습: [safe_packet_parser.py](../practice/part3-network/01-foundations/safe_packet_parser.py)
+실습: [`safe_packet_parser.py`](../practice/part3-network/01-foundations/safe_packet_parser.py)
 
 ---
 
@@ -130,7 +132,7 @@ Ethernet II 프레임에서 초급자가 먼저 볼 필드는 다음과 같다.
 
 NIC는 신호와 프레임 사이를 연결하고, 자신이 받아야 할 프레임인지 판단하며, 오류 검출과 일부 오프로딩을 수행할 수 있다. 프리앰블과 FCS가 운영체제 캡처 결과에 항상 보이는 것은 아니다. NIC가 먼저 처리하기 때문이다.
 
-실습: [ethernet_frame.py](../practice/part3-network/02-link-layer/ethernet_frame.py)
+실습: [`ethernet_frame.py`](../practice/part3-network/02-link-layer/ethernet_frame.py)
 
 ### 2.2 허브와 CSMA/CD
 
@@ -145,7 +147,7 @@ CSMA/CD의 사고 과정은 다음과 같다.
 
 현재의 스위치 기반 전이중 Ethernet에서는 포트별 링크가 분리되어 이 충돌 방식이 일반적이지 않다. CSMA/CD는 현대 네트워크 장애를 모두 설명하는 규칙이 아니라 공유 반이중 Ethernet을 이해하는 역사적 핵심이다.
 
-실습: [csma_cd_sim.py](../practice/part3-network/02-link-layer/csma_cd_sim.py)
+실습: [`csma_cd_sim.py`](../practice/part3-network/02-link-layer/csma_cd_sim.py)
 
 ### 2.3 학습 스위치
 
@@ -159,7 +161,7 @@ CSMA/CD의 사고 과정은 다음과 같다.
 
 브로드캐스트와 일부 멀티캐스트는 여러 포트로 퍼질 수 있다. 따라서 “스위치는 언제나 한 포트로만 보낸다”도 정확하지 않다.
 
-실습: [learning_switch.py](../practice/part3-network/02-link-layer/learning_switch.py)
+실습: [`learning_switch.py`](../practice/part3-network/02-link-layer/learning_switch.py)
 
 ### 2.4 VLAN
 
@@ -170,7 +172,7 @@ VLAN은 한 물리 스위치 안에서 논리적인 LAN, 즉 브로드캐스트 
 
 서로 다른 VLAN은 링크 계층에서 직접 통신하지 않는다. VLAN 간 통신에는 라우터 또는 L3 스위치의 라우팅이 필요하고, 그 경계에서 접근 제어 정책을 적용해야 한다. VLAN은 유용한 분리 수단이지만 암호화나 완전한 보안 경계 그 자체는 아니다.
 
-실습: [vlan_switch.py](../practice/part3-network/02-link-layer/vlan_switch.py)
+실습: [`vlan_switch.py`](../practice/part3-network/02-link-layer/vlan_switch.py)
 
 ---
 
@@ -200,14 +202,14 @@ IPv4 주소는 32비트이며 네 개의 8비트 값을 점으로 구분해 쓴�
 
 IPv6 주소는 128비트이며 16비트 묶음을 16진수로 쓴다. 한 번만 연속된 0 묶음을 ::로 줄일 수 있고, 각 묶음의 앞 0을 생략할 수 있다.
 
-~~~
+```text
 2001:0db8:0000:0000:0000:ff00:0042:8329
 2001:db8::ff00:42:8329
-~~~
+```
 
 IPv6 기본 헤더는 IPv4보다 고정적이고, 선택 기능은 확장 헤더로 잇는다. 라우터가 IPv4처럼 임의로 단편화하지 않으며, 필요한 경우 송신 측이 Fragment 확장 헤더를 사용한다. IPv6 도입은 주소만 길게 바꾸는 일이 아니라 DNS AAAA, 방화벽, 모니터링, 애플리케이션 바인딩까지 함께 점검하는 작업이다.
 
-실습: [ip_address_lab.py](../practice/part3-network/03-internet-layer/ip_address_lab.py)
+실습: [`ip_address_lab.py`](../practice/part3-network/03-internet-layer/ip_address_lab.py)
 
 ### 3.4 ARP: 다음 홉의 MAC 찾기
 
@@ -221,7 +223,7 @@ IPv4 패킷을 Ethernet으로 보내려면 현재 링크에서 사용할 destina
 
 ARP는 인증 프로토콜이 아니어서 거짓 응답을 이용한 공격 위험이 있다. 운영망에서는 스위치 보안 기능, 세그먼트 분리, 암호화된 상위 프로토콜과 탐지가 함께 필요하다.
 
-실습: [arp_cache.py](../practice/part3-network/03-internet-layer/arp_cache.py)
+실습: [`arp_cache.py`](../practice/part3-network/03-internet-layer/arp_cache.py)
 
 ### 3.5 ICMP: 전달 과정의 피드백
 
@@ -235,7 +237,7 @@ traceroute 계열 도구는 TTL을 변화시키며 중간 라우터의 Time Exce
 
 ICMP는 IP의 상태를 알려 주지만 TCP의 순서 보장과 재전송을 대신하지 않는다.
 
-실습: [icmp_packet.py](../practice/part3-network/03-internet-layer/icmp_packet.py)
+실습: [`icmp_packet.py`](../practice/part3-network/03-internet-layer/icmp_packet.py)
 
 ### 3.6 CIDR과 서브넷
 
@@ -243,17 +245,17 @@ IP 주소의 앞부분을 네트워크, 뒷부분을 호스트 영역으로 쓴�
 
 마지막 옥텟을 이진수로 AND 하면 다음과 같다.
 
-~~~
+```text
 130       = 10000010
 mask 192  = 11000000
 AND       = 10000000 = 128
-~~~
+```
 
-따라서 네트워크는 192.168.10.128/26이고 범위는 .128부터 .191까지다. 전통적인 IPv4 서브넷에서 .128은 네트워크 주소, .191은 브로드캐스트 주소이며 일반 호스트 범위는 .129~.190이다. /31 점대점 링크 같은 예외가 있으므로 무조건 모든 서브넷에서 2개를 빼는 공식으로만 외우지 않는다.
+따라서 네트워크는 192.168.10.128/26이고 범위는 .128부터 .191까지다. 전통적인 IPv4 서브넷에서 .128은 네트워크 주소, .191은 브로드캐스트 주소이며 일반 호스트 범위는 `.129`부터 `.190`까지다. /31 점대점 링크 같은 예외가 있으므로 무조건 모든 서브넷에서 2개를 빼는 공식으로만 외우지 않는다.
 
 A, B, C 클래스 기반 주소 체계는 역사와 면접 용어를 이해하는 데 도움이 되지만, 현대 라우팅과 할당은 가변 길이 CIDR을 중심으로 한다.
 
-실습: [subnet_lab.py](../practice/part3-network/03-internet-layer/subnet_lab.py)
+실습: [`subnet_lab.py`](../practice/part3-network/03-internet-layer/subnet_lab.py)
 
 ### 3.7 주소의 성격과 할당
 
@@ -269,7 +271,7 @@ A, B, C 클래스 기반 주소 체계는 역사와 면접 용어를 이해하�
 
 주소 할당은 수동 정적 설정 또는 DHCP 임대로 할 수 있다. DHCP는 보통 Discover, Offer, Request, Acknowledge 흐름으로 주소뿐 아니라 prefix, gateway, DNS 서버 같은 설정을 제공한다. 임대 시간이 있으므로 동적 주소가 영구 신분은 아니다.
 
-실습: [address_classification.py](../practice/part3-network/03-internet-layer/address_classification.py)
+실습: [`address_classification.py`](../practice/part3-network/03-internet-layer/address_classification.py)
 
 ### 3.8 라우팅
 
@@ -284,7 +286,7 @@ A, B, C 클래스 기반 주소 체계는 역사와 면접 용어를 이해하�
 
 0.0.0.0/0은 더 구체적인 경로가 없을 때 쓰는 IPv4 기본 경로다. 정적 라우팅은 관리자가 경로를 넣고, 동적 라우팅은 프로토콜로 경로 정보를 교환한다. 한 자율 시스템 내부에는 OSPF 같은 IGP, 자율 시스템 사이에는 BGP 같은 EGP가 쓰인다. “최적”은 언제나 물리적으로 가장 짧다는 뜻이 아니라 정책과 metric으로 선택된 경로다.
 
-실습: [routing_table.py](../practice/part3-network/03-internet-layer/routing_table.py)
+실습: [`routing_table.py`](../practice/part3-network/03-internet-layer/routing_table.py)
 
 ---
 
@@ -292,19 +294,19 @@ A, B, C 클래스 기반 주소 체계는 역사와 면접 용어를 이해하�
 
 ### 4.1 포트와 소켓
 
-IP 주소가 네트워크 인터페이스를 식별하면 포트는 그 호스트에서 통신할 애플리케이션 종단점을 구분한다. 포트 번호는 16비트로 0~65535다.
+IP 주소가 네트워크 인터페이스를 식별하면 포트는 그 호스트에서 통신할 애플리케이션 종단점을 구분한다. 포트 번호는 16비트로 0–65535다.
 
 | 범위 | 관례 |
 |---:|---|
-| 0~1023 | well-known/system |
-| 1024~49151 | registered/user |
-| 49152~65535 | dynamic/private |
+| 0–1023 | well-known/system |
+| 1024–49151 | registered/user |
+| 49152–65535 | dynamic/private |
 
 서버는 알려진 포트를 사용할 수 있고 클라이언트는 연결할 때 운영체제가 고른 임시 포트를 흔히 쓴다. 하지만 범위는 관례와 운영체제 정책이며, 실제 서비스와 포트의 대응을 숫자만으로 확정하면 안 된다.
 
 연결을 구분할 때는 protocol, source IP, source port, destination IP, destination port의 조합을 생각한다. TCP 53과 UDP 53은 별개의 종단점이다.
 
-실습: [ports_lab.py](../practice/part3-network/04-transport-layer/ports_lab.py)
+실습: [`ports_lab.py`](../practice/part3-network/04-transport-layer/ports_lab.py)
 
 ### 4.2 TCP와 UDP 선택
 
@@ -319,7 +321,7 @@ IP 주소가 네트워크 인터페이스를 식별하면 포트는 그 호스�
 
 UDP가 “항상 더 빠른 TCP”인 것은 아니다. UDP 위 애플리케이션이 신뢰성, 혼잡 제어, 암호화, 연결 관리를 다시 구현하면 비용이 생긴다. HTTP/3가 UDP를 직접 단순 사용한다기보다, UDP 위의 QUIC이 신뢰성 있는 스트림과 보안을 제공한다고 이해해야 한다.
 
-실습: [tcp_roundtrip.py](../practice/part3-network/04-transport-layer/tcp_roundtrip.py), [udp_roundtrip.py](../practice/part3-network/04-transport-layer/udp_roundtrip.py)
+실습: [`tcp_roundtrip.py`](../practice/part3-network/04-transport-layer/tcp_roundtrip.py), [`udp_roundtrip.py`](../practice/part3-network/04-transport-layer/udp_roundtrip.py)
 
 ### 4.3 전송 헤더
 
@@ -334,7 +336,7 @@ UDP 헤더의 핵심은 source port, destination port, length, checksum으로 �
 
 checksum은 우연한 비트 오류 검출 수단이지 악의적 변조를 막는 암호학적 인증이 아니다.
 
-실습: [tcp_header.py](../practice/part3-network/04-transport-layer/tcp_header.py)
+실습: [`tcp_header.py`](../practice/part3-network/04-transport-layer/tcp_header.py)
 
 ### 4.4 TCP 연결과 상태
 
@@ -350,7 +352,7 @@ checksum은 우연한 비트 오류 검출 수단이지 악의적 변조를 막�
 
 TCP는 바이트 스트림이므로 send 한 번과 recv 한 번의 경계가 대응하지 않는다. 응용 프로토콜은 고정 길이, 길이 prefix, 구분자 또는 연결 종료 같은 framing 규칙을 가져야 한다.
 
-실습: [tcp_state_machine.py](../practice/part3-network/04-transport-layer/tcp_state_machine.py)
+실습: [`tcp_state_machine.py`](../practice/part3-network/04-transport-layer/tcp_state_machine.py)
 
 ### 4.5 재전송과 ARQ
 
@@ -362,7 +364,7 @@ TCP 송신자는 ACK와 타이머로 전달 상태를 추정한다. 확인되지
 
 실제 TCP는 위 교과서 모형 하나와 완전히 같지 않다. 누적 ACK, 중복 ACK, RTT 기반 재전송 시간, 선택 확인(SACK) 등 여러 기능을 사용한다. ACK가 왔다는 것은 상대 TCP가 바이트를 받았다는 뜻이지, 상대 애플리케이션의 업무 처리가 성공했다는 뜻은 아니다.
 
-실습: [retransmission_lab.py](../practice/part3-network/04-transport-layer/retransmission_lab.py)
+실습: [`retransmission_lab.py`](../practice/part3-network/04-transport-layer/retransmission_lab.py)
 
 ### 4.6 흐름 제어와 혼잡 제어
 
@@ -377,13 +379,13 @@ TCP 송신자는 ACK와 타이머로 전달 상태를 추정한다. 확인되지
 
 대략적인 비행 중 데이터 제한은 다음처럼 생각할 수 있다.
 
-~~~
+```text
 in-flight data <= min(rwnd, cwnd)
-~~~
+```
 
 이는 원리를 위한 단순화다. 실제 운영체제는 CUBIC, BBR 등 다양한 알고리즘, pacing, window scaling을 쓸 수 있다. 혼잡이 반드시 물리 대역폭 부족만으로 생기는 것도 아니다. 큐, 무선 손실, CPU 과부하가 관찰에 영향을 줄 수 있다.
 
-실습: [flow_congestion.py](../practice/part3-network/04-transport-layer/flow_congestion.py)
+실습: [`flow_congestion.py`](../practice/part3-network/04-transport-layer/flow_congestion.py)
 
 ---
 
@@ -413,16 +415,16 @@ resolver가 다른 서버에 다음 위치를 반복해서 묻는 것은 iterati
 
 레코드는 TTL 동안 캐시될 수 있다. TTL이 길면 질의 부하와 지연은 줄지만 변경 전파가 느려질 수 있다. DNS 답을 받았다고 서버가 정상 작동하는 것은 아니고, DNS는 기본 설정만으로 응답의 진위를 암호학적으로 보장하지도 않는다.
 
-실습: [dns_lab.py](../practice/part3-network/05-application-layer/dns_lab.py)
+실습: [`dns_lab.py`](../practice/part3-network/05-application-layer/dns_lab.py)
 
 ### 5.2 URI로 자원 식별하기
 
 URI는 자원을 식별하는 문자열의 넓은 개념이다. URL은 위치 중심 식별자이고 URN은 이름 중심 식별자다. 일반적인 URL을 나누면 다음과 같다.
 
-~~~
+```text
 https://user@example.test:8443/lessons/1?lang=ko#quiz
 |scheme|-------- authority --------|--path---| query |fragment
-~~~
+```
 
 - scheme: 사용할 식별·접근 방식
 - authority: userinfo, host, port
@@ -432,7 +434,7 @@ https://user@example.test:8443/lessons/1?lang=ko#quiz
 
 URL은 로그, 방문 기록, Referer 등에 남을 수 있으므로 비밀번호와 비밀 토큰을 넣지 않는다. percent-encoding과 문자 디코딩을 임의로 여러 번 적용하면 경로 검증 우회가 생길 수 있어 프레임워크의 검증된 파서를 사용한다.
 
-실습: [uri_lab.py](../practice/part3-network/05-application-layer/uri_lab.py)
+실습: [`uri_lab.py`](../practice/part3-network/05-application-layer/uri_lab.py)
 
 ### 5.3 웹 서버와 애플리케이션 서버
 
@@ -440,13 +442,13 @@ URL은 로그, 방문 기록, Referer 등에 남을 수 있으므로 비밀번�
 
 전통적으로 웹 서버는 정적 파일, TLS 종료, reverse proxy에 강하고, 웹 애플리케이션 서버는 업무 로직과 동적 응답을 담당한다고 설명한다. 현대 제품과 프레임워크의 기능은 겹칠 수 있으므로 이름보다 책임을 본다.
 
-~~~
+```text
 client -> reverse proxy/web server -> application instances -> database/cache
-~~~
+```
 
 분리하면 정적 처리 효율, 보안 경계, 독립 확장, 여러 애플리케이션 연결에 이점이 있다. 반면 홉, 설정, 장애 지점, 관측 복잡도가 늘어난다. 작은 서비스에는 한 프로세스가 더 단순할 수 있다.
 
-실습: [web_server_layers.py](../practice/part3-network/05-application-layer/web_server_layers.py)
+실습: [`web_server_layers.py`](../practice/part3-network/05-application-layer/web_server_layers.py)
 
 ### 5.4 HTTP의 성질과 버전
 
@@ -471,14 +473,14 @@ HTTP는 요청과 응답으로 자원 표현을 교환하는 응용 프로토콜
 
 HTTP/1.1 메시지는 사람이 읽을 수 있는 시작줄과 헤더, 빈 줄, 선택적 본문으로 구성된다.
 
-~~~
+```http
 POST /notes HTTP/1.1
 Host: example.test
 Content-Type: application/json
 Content-Length: 16
 
 {"topic":"HTTP"}
-~~~
+```
 
 요청 시작줄은 method, request-target, version이다. 응답 시작줄은 version, status code, reason phrase다.
 
@@ -518,7 +520,7 @@ safe는 상태 변경을 의도하지 않는다는 뜻이고, idempotent는 같�
 
 Referer는 표준 철자가 역사적으로 잘못 굳어진 이름이다. User-Agent, Server는 디버깅에 유용하지만 불필요하게 상세한 버전 노출은 공격 표면 정보를 줄 수 있다. Content-Type을 파일 확장자만 보고 믿지 말고 서버가 정확히 지정하고 클라이언트도 안전하게 처리해야 한다.
 
-실습: [http_message.py](../practice/part3-network/05-application-layer/http_message.py)
+실습: [`http_message.py`](../practice/part3-network/05-application-layer/http_message.py)
 
 ### 5.7 요청과 응답 직접 관찰하기
 
@@ -546,7 +548,7 @@ curl을 사용한다면 -I는 헤더 중심, -i는 응답 헤더와 본문, -v�
 
 콘텐츠 협상을 쓰면 같은 URL의 언어·인코딩별 응답이 생긴다. Vary 헤더로 어떤 요청 헤더에 따라 표현이 달라지는지 캐시에 알려야 한다. 인증 응답과 개인정보에 잘못된 공유 캐시 정책을 적용하면 정보 노출이 생길 수 있다.
 
-실습: [cache_etag.py](../practice/part3-network/05-application-layer/cache_etag.py)
+실습: [`cache_etag.py`](../practice/part3-network/05-application-layer/cache_etag.py)
 
 ### 5.9 쿠키와 세션
 
@@ -563,7 +565,7 @@ curl을 사용한다면 -I는 헤더 중심, -i는 응답 헤더와 본문, -v�
 
 HTTP가 stateless라는 말과 쿠키 사용은 모순이 아니다. HTTP 프로토콜 자체가 이전 상태를 자동 보관하지 않으므로 애플리케이션이 쿠키라는 명시적 상태 전달 수단을 사용하는 것이다.
 
-실습: [cookie_session.py](../practice/part3-network/05-application-layer/cookie_session.py)
+실습: [`cookie_session.py`](../practice/part3-network/05-application-layer/cookie_session.py)
 
 ### 5.10 콘텐츠 협상
 
@@ -575,14 +577,14 @@ HTTP가 stateless라는 말과 쿠키 사용은 모순이 아니다. HTTP 프로
 
 여러 후보는 q=0..1 품질값으로 우선순위를 표시한다. 생략하면 보통 1이며 q=0은 받아들이지 않음을 뜻한다.
 
-~~~
+```text
 Accept: application/json, text/html;q=0.8, */*;q=0.1
 Accept-Language: ko-KR, ko;q=0.9, en;q=0.5
-~~~
+```
 
 서버가 제공 가능한 후보와 교집합을 선택하고, 없으면 406을 고려한다. 협상 축이 너무 많으면 캐시 키와 테스트 조합이 폭증하므로 실제 필요에 맞게 제한한다.
 
-실습: [content_negotiation.py](../practice/part3-network/05-application-layer/content_negotiation.py)
+실습: [`content_negotiation.py`](../practice/part3-network/05-application-layer/content_negotiation.py)
 
 ### 5.11 가용성과 로드 밸런싱
 
@@ -605,11 +607,11 @@ Accept-Language: ko-KR, ko;q=0.9, en;q=0.5
 
 균등 분배가 항상 공정한 것은 아니다. 요청 비용과 서버 성능이 다를 수 있다. health check 없이 장애 서버로 계속 보내면 분산이 오히려 실패를 늘린다. 로드 밸런서 자체도 SPOF가 되지 않게 이중화하고, connection draining, timeout, retry 예산, 관측을 설계한다. retry를 무제한으로 하면 장애 중 부하를 증폭할 수 있다.
 
-실습: [load_balancer.py](../practice/part3-network/05-application-layer/load_balancer.py)
+실습: [`load_balancer.py`](../practice/part3-network/05-application-layer/load_balancer.py)
 
 ### 5.12 안전한 nginx reverse proxy 출발점
 
-[nginx-safe.conf](../practice/part3-network/05-application-layer/nginx-safe.conf)는 두 localhost 백엔드로 분산하는 학습용 설정이다. 여기서 확인할 항목은 다음과 같다.
+[`nginx-safe.conf`](../practice/part3-network/05-application-layer/nginx-safe.conf)는 두 localhost 백엔드로 분산하는 학습용 설정이다. 여기서 확인할 항목은 다음과 같다.
 
 - listen을 127.0.0.1로 제한했는가
 - upstream 주소를 명시하고 실패 시간과 연결 수를 제한했는가
@@ -624,7 +626,7 @@ Accept-Language: ko-KR, ko;q=0.9, en;q=0.5
 
 ## 6. 한 요청을 끝까지 추적하기
 
-브라우저가 https://learn.example/lesson?id=3을 요청한다고 생각해 보자.
+브라우저가 `https://learn.example/lesson?id=3`을 요청한다고 생각해 보자.
 
 1. URI를 분해해 scheme은 HTTPS, host는 learn.example, path와 query를 구분한다.
 2. DNS resolver가 host의 A/AAAA 등을 찾고 TTL 동안 캐시한다.
@@ -657,25 +659,25 @@ Accept-Language: ko-KR, ko;q=0.9, en;q=0.5
 
 ### 코스 A: 주소 세 개의 역할
 
-1. learning_switch.py로 MAC이 포트에 학습되는 것을 본다.
-2. routing_table.py로 목적지 IP가 다음 홉을 고르는 것을 본다.
-3. ports_lab.py로 한 IP 안의 TCP/UDP 종단점을 본다.
+1. [`learning_switch.py`](../practice/part3-network/02-link-layer/learning_switch.py)로 MAC이 포트에 학습되는 것을 본다.
+2. [`routing_table.py`](../practice/part3-network/03-internet-layer/routing_table.py)로 목적지 IP가 다음 홉을 고르는 것을 본다.
+3. [`ports_lab.py`](../practice/part3-network/04-transport-layer/ports_lab.py)로 한 IP 안의 TCP/UDP 종단점을 본다.
 4. “MAC은 현재 링크, IP는 네트워크 간 경로, port는 프로세스”를 자기 말로 설명한다.
 
 ### 코스 B: 신뢰성은 어디서 생기는가
 
-1. safe_packet_parser.py에서 IP와 UDP 헤더를 읽는다.
-2. udp_roundtrip.py의 응답 한 번을 일부러 생략해 timeout을 만든다.
-3. retransmission_lab.py에서 누락 복구 범위를 비교한다.
-4. flow_congestion.py에서 수신자 보호와 네트워크 보호를 구분한다.
+1. [`safe_packet_parser.py`](../practice/part3-network/01-foundations/safe_packet_parser.py)에서 IP와 UDP 헤더를 읽는다.
+2. [`udp_roundtrip.py`](../practice/part3-network/04-transport-layer/udp_roundtrip.py)의 응답 한 번을 일부러 생략해 timeout을 만든다.
+3. [`retransmission_lab.py`](../practice/part3-network/04-transport-layer/retransmission_lab.py)에서 누락 복구 범위를 비교한다.
+4. [`flow_congestion.py`](../practice/part3-network/04-transport-layer/flow_congestion.py)에서 수신자 보호와 네트워크 보호를 구분한다.
 
 ### 코스 C: 작은 웹 요청
 
-1. uri_lab.py로 요청 대상을 만든다.
-2. web_server_layers.py로 정적·동적 응답을 비교한다.
-3. http_message.py로 시작줄과 헤더를 읽는다.
-4. cache_etag.py와 cookie_session.py에서 상태 보조 기술을 비교한다.
-5. content_negotiation.py와 load_balancer.py로 한 URL에 여러 표현·서버가 연결되는 방식을 본다.
+1. [`uri_lab.py`](../practice/part3-network/05-application-layer/uri_lab.py)로 요청 대상을 만든다.
+2. [`web_server_layers.py`](../practice/part3-network/05-application-layer/web_server_layers.py)로 정적·동적 응답을 비교한다.
+3. [`http_message.py`](../practice/part3-network/05-application-layer/http_message.py)로 시작줄과 헤더를 읽는다.
+4. [`cache_etag.py`](../practice/part3-network/05-application-layer/cache_etag.py)와 [`cookie_session.py`](../practice/part3-network/05-application-layer/cookie_session.py)에서 상태 보조 기술을 비교한다.
+5. [`content_negotiation.py`](../practice/part3-network/05-application-layer/content_negotiation.py)와 [`load_balancer.py`](../practice/part3-network/05-application-layer/load_balancer.py)로 한 URL에 여러 표현·서버가 연결되는 방식을 본다.
 
 ---
 
@@ -712,3 +714,7 @@ Accept-Language: ko-KR, ko;q=0.9, en;q=0.5
 네트워크의 각 계층은 다른 종류의 불확실성을 줄인다. Ethernet은 현재 링크의 전달, IP는 네트워크 사이의 경로, TCP는 종단 간 바이트 전달, HTTP는 애플리케이션 의미를 다룬다. 어느 한 계층도 모든 문제를 혼자 해결하지 않는다.
 
 실습을 마친 뒤에는 출력값을 외우기보다 “이 값이 바뀌면 어느 계층의 어떤 현상이 달라지는가?”를 물어 보자. 그 질문을 할 수 있으면 패킷 한 줄과 HTTP 헤더 한 줄이 서로 떨어진 암기 항목이 아니라 하나의 요청을 구성하는 증거로 보이기 시작한다.
+
+---
+
+[← 운영체제](02-operating-systems.md) · [전자책 목차](README.md) · [시스템 프로그래밍 →](04-system-programming.md)

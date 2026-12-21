@@ -1,5 +1,7 @@
 # 07. 병렬성, GPU, CUDA 실행 모델
 
+[컴퓨터 구조 실습 목록](../README.md) · [전자책](../../../book/01-computer-architecture.md)
+
 ## 개념
 
 동시성은 여러 작업이 겹쳐 진행되는 구조이고, 병렬성은 같은 순간에 실제로 여러 계산이 수행되는 성질입니다. 한 코어에서도 작업을 번갈아 동시성을 만들 수 있지만, CPU 계산을 물리적으로 병렬화하려면 여러 코어 같은 실행 자원이 필요합니다.
@@ -54,3 +56,7 @@ nvcc practice/part1-computer-architecture/07-parallel-gpu/vector_add.cu -o /tmp/
 - [ ] CUDA 전역 인덱스 `blockIdx.x * blockDim.x + threadIdx.x`를 계산할 수 있다.
 - [ ] 그리드/블록은 논리적 묶음이고 실제 하드웨어 스케줄링 단위와 완전히 같지 않음을 안다.
 - [ ] 직렬 구간이 전체 가속 한계를 정한다는 Amdahl 법칙을 설명할 수 있다.
+
+---
+
+[← 저장장치](../06-storage/README.md) · [운영체제 실습 →](../../part2-operating-systems/README.md)

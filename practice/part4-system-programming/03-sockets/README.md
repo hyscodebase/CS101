@@ -1,5 +1,7 @@
 # 3. 소켓 프로그래밍
 
+[시스템 프로그래밍 실습 목록](../README.md) · [전자책](../../../book/04-system-programming.md)
+
 ## 핵심 모형
 
 소켓도 fd입니다. TCP 서버는 `socket -> bind -> listen -> accept`, 클라이언트는 `socket -> connect` 순서로 연결한 뒤 바이트 스트림을 주고받습니다. UDP는 연결 설정 없이 각 데이터그램에 목적지/출발지 주소를 붙여 `sendto`, `recvfrom`으로 통신합니다.
@@ -9,11 +11,10 @@
 ## 실행
 
 ```bash
-cd practice/part4-system-programming
-make
-./build/03-sockets/socketpair_lab
-./build/03-sockets/tcp_loopback
-./build/03-sockets/udp_loopback
+make -C practice/part4-system-programming
+./practice/part4-system-programming/build/03-sockets/socketpair_lab
+./practice/part4-system-programming/build/03-sockets/tcp_loopback
+./practice/part4-system-programming/build/03-sockets/udp_loopback
 ```
 
 ## 관찰 포인트
@@ -34,3 +35,7 @@ make
 - `bind(..., port=0)`은 실습에 왜 유용한가요?
 - TCP 듣기 소켓과 연결 소켓의 역할은 어떻게 다른가요?
 - 파일 API와 소켓 API가 비슷한 형태를 가지는 이유는 무엇인가요?
+
+---
+
+[← 프로세스와 IPC](../02-processes-threads/README.md) · [데이터베이스 실습 →](../../part5-databases/README.md)

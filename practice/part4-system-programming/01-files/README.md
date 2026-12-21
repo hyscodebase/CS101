@@ -1,5 +1,7 @@
 # 1. 파일 API 실습
 
+[시스템 프로그래밍 실습 목록](../README.md) · [전자책](../../../book/04-system-programming.md)
+
 ## 핵심 모형
 
 파일 디스크립터는 한 프로세스가 열린 자원을 가리키는 작은 정수입니다. 0, 1, 2는 보통 표준 입력·출력·오류이고, 파일뿐 아니라 파이프와 소켓도 fd로 다룹니다. `FILE *` 스트림은 버퍼링과 형식화 입출력을 더한 C 라이브러리 수준의 포장입니다.
@@ -7,15 +9,14 @@
 ## 실행
 
 ```bash
-cd practice/part4-system-programming
-make
-./build/01-files/fd_stream
-./build/01-files/file_io
-./build/01-files/stdio_records
-./build/01-files/directory_walk
-./build/01-files/link_lab
-./build/01-files/stat_lab
-./build/01-files/mmap_lab
+make -C practice/part4-system-programming
+./practice/part4-system-programming/build/01-files/fd_stream
+./practice/part4-system-programming/build/01-files/file_io
+./practice/part4-system-programming/build/01-files/stdio_records
+./practice/part4-system-programming/build/01-files/directory_walk
+./practice/part4-system-programming/build/01-files/link_lab
+./practice/part4-system-programming/build/01-files/stat_lab
+./practice/part4-system-programming/build/01-files/mmap_lab
 ```
 
 ## 관찰 순서
@@ -37,3 +38,7 @@ make
 - fd 1과 fd 2를 분리하면 어떤 장점이 있나요?
 - 하드 링크를 지워도 데이터가 남을 수 있는 조건은 무엇인가요?
 - `mmap`의 offset이 페이지 경계 제약을 받는 이유는 무엇인가요?
+
+---
+
+[← 첫 빌드](../00-orientation/README.md) · [프로세스와 IPC →](../02-processes-threads/README.md)

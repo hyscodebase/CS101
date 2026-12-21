@@ -1,5 +1,7 @@
 # 05. 메모리, 주소, 캐시
 
+[컴퓨터 구조 실습 목록](../README.md) · [전자책](../../../book/01-computer-architecture.md)
+
 ## 개념
 
 메인 메모리라는 말은 보통 휘발성 RAM을 가리킵니다. DRAM은 밀도가 높아 주기억장치에, SRAM은 빠르지만 비싸 캐시에 주로 쓰입니다. ROM 계열은 전원이 꺼져도 내용을 유지하며, 플래시 메모리는 지우고 다시 쓸 수 있는 비휘발성 반도체 저장장치입니다.
@@ -45,3 +47,7 @@ python3 practice/part1-computer-architecture/05-memory-cache/locality_benchmark.
 - [ ] 논리 주소와 물리 주소를 분리하면 얻는 장점을 두 가지 말할 수 있다.
 - [ ] 캐시 미스를 필수·용량·충돌 미스로 구분할 수 있다.
 - [ ] 시간 지역성과 공간 지역성의 예를 코드에서 하나씩 찾았다.
+
+---
+
+[← CPU](../04-cpu/README.md) · [저장장치 →](../06-storage/README.md)

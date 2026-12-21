@@ -1,5 +1,7 @@
 # 04. 전송 계층
 
+[네트워크 실습 목록](../README.md) · [전자책](../../../book/03-network.md)
+
 ## 개념
 
 IP 주소가 호스트 인터페이스를 가리킨다면 포트는 그 호스트의 애플리케이션 종단점을 구분합니다. TCP는 연결, 순서 번호, 확인 응답, 재전송, 흐름 제어와 혼잡 제어를 제공하는 바이트 스트림입니다. UDP는 연결 수립과 신뢰성 제어를 기본 제공하지 않는 데이터그램 서비스입니다. UDP가 무조건 빠르거나 TCP가 모든 상황에서 느리다는 식의 선택은 피하고 애플리케이션 요구를 먼저 봐야 합니다.
@@ -15,7 +17,7 @@ IP 주소가 호스트 인터페이스를 가리킨다면 포트는 그 호스�
 
 ## 실행
 
-~~~bash
+```bash
 python3 practice/part3-network/04-transport-layer/ports_lab.py
 python3 practice/part3-network/04-transport-layer/tcp_roundtrip.py
 python3 practice/part3-network/04-transport-layer/udp_roundtrip.py
@@ -23,7 +25,7 @@ python3 practice/part3-network/04-transport-layer/tcp_header.py
 python3 practice/part3-network/04-transport-layer/tcp_state_machine.py
 python3 practice/part3-network/04-transport-layer/retransmission_lab.py
 python3 practice/part3-network/04-transport-layer/flow_congestion.py
-~~~
+```
 
 ## 관찰
 
@@ -43,3 +45,7 @@ python3 practice/part3-network/04-transport-layer/flow_congestion.py
 1. 포트 번호와 프로토콜(TCP/UDP)을 함께 알아야 하는 이유는?
 2. TIME_WAIT가 마지막 ACK 유실과 이전 패킷 혼선을 줄이는 방법은?
 3. 흐름 제어의 상대는 누구이고 혼잡 제어의 대상은 무엇인가요?
+
+---
+
+[← 인터넷 계층](../03-internet-layer/README.md) · [응용 계층 →](../05-application-layer/README.md)

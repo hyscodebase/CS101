@@ -1,5 +1,7 @@
 # 03. CPU 스케줄링
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 실행 가능한 작업이 CPU보다 많으면 운영체제는 준비 큐에서 다음 작업을 고릅니다. 입출력을 기다리는 작업은 대기 큐로 이동하고, 사건이 끝나면 다시 준비 큐에 들어옵니다. 선점형 정책은 실행 중인 작업에서 CPU를 회수할 수 있고, 비선점형 정책은 작업이 끝나거나 스스로 대기할 때까지 두는 방식입니다.
@@ -19,10 +21,10 @@
 ## 실행법
 
 ```bash
-python3 03-cpu-scheduling/scheduling_simulator.py
-python3 03-cpu-scheduling/scheduling_simulator.py --algorithm rr --quantum 1
-python3 03-cpu-scheduling/queue_state_simulator.py
-python3 03-cpu-scheduling/nice_observer.py
+python3 practice/part2-operating-systems/03-cpu-scheduling/scheduling_simulator.py
+python3 practice/part2-operating-systems/03-cpu-scheduling/scheduling_simulator.py --algorithm rr --quantum 1
+python3 practice/part2-operating-systems/03-cpu-scheduling/queue_state_simulator.py
+python3 practice/part2-operating-systems/03-cpu-scheduling/nice_observer.py
 ```
 
 ## 관찰 포인트
@@ -30,7 +32,7 @@ python3 03-cpu-scheduling/nice_observer.py
 - 같은 작업 집합인데도 정책에 따라 첫 응답 시점과 평균 대기 시간이 달라집니다.
 - RR 퀀텀 1과 4에서 실행 조각 수를 비교하세요. 조각 경계는 문맥 교환 가능 지점입니다.
 - I/O 대기 중인 작업은 준비 큐를 차지하지 않습니다.
-- Unix 계열의 nice는 보통 -20~19 범위이며 값이 클수록 다른 일반 작업에 더 양보합니다. 권한 없이 nice를 낮추려 하지 않습니다.
+- Unix 계열의 nice는 보통 `-20`부터 `19`까지이며 값이 클수록 다른 일반 작업에 더 양보합니다. 권한 없이 nice를 낮추려 하지 않습니다.
 - Linux의 구체적인 공정 스케줄러 구현은 커널 버전에 따라 발전합니다. 여기서는 가중치와 누적 실행량을 이용해 공정성을 추구한다는 핵심 모델을 익힙니다.
 
 ## 변형 과제
@@ -46,3 +48,7 @@ python3 03-cpu-scheduling/nice_observer.py
 - [ ] FCFS와 RR이 각각 비선점/선점인 이유를 말할 수 있다.
 - [ ] 퀀텀이 너무 작거나 클 때의 문제를 설명할 수 있다.
 - [ ] nice 값을 바꿔도 특정 실행 순서를 보장할 수 없는 이유를 말할 수 있다.
+
+---
+
+[← 프로세스와 스레드](../02-processes-and-threads/README.md) · [동기화 →](../04-synchronization/README.md)

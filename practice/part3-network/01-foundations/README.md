@@ -1,5 +1,7 @@
 # 01. 네트워크 기초
 
+[네트워크 실습 목록](../README.md) · [전자책](../../../book/03-network.md)
+
 ## 개념
 
 네트워크는 노드가 링크를 통해 메시지를 교환하는 구조입니다. 프로토콜은 메시지의 형식과 순서, 의미를 합의한 규칙이며, 계층 모델은 복잡한 통신을 작은 책임으로 나눕니다. 상위 계층 데이터에 하위 계층 헤더를 붙이는 과정이 캡슐화이고 반대가 역캡슐화입니다. 성능은 명목 대역폭 하나가 아니라 처리율, 지연, 손실을 함께 봐야 합니다.
@@ -15,11 +17,11 @@
 
 ## 실행
 
-~~~bash
+```bash
 python3 practice/part3-network/01-foundations/encapsulation_lab.py
 python3 practice/part3-network/01-foundations/performance_lab.py
 python3 practice/part3-network/01-foundations/safe_packet_parser.py
-~~~
+```
 
 ## 관찰
 
@@ -30,7 +32,7 @@ python3 practice/part3-network/01-foundations/safe_packet_parser.py
 ## 변형
 
 - payload의 한글을 이모지로 바꾸고 UTF-8 바이트 길이를 비교하세요.
-- performance_lab.py의 RTT, 손실률, 헤더 크기를 바꿔 goodput 변화를 표로 적으세요.
+- [`performance_lab.py`](performance_lab.py)의 RTT, 손실률, 헤더 크기를 바꿔 goodput 변화를 표로 적으세요.
 - 합성 패킷의 목적지 포트 또는 TTL을 바꾸고 파서 출력을 확인하세요.
 
 ## 자가점검
@@ -38,3 +40,7 @@ python3 practice/part3-network/01-foundations/safe_packet_parser.py
 1. 페이로드와 헤더의 차이는 무엇인가요?
 2. 100 Mbps 링크에서 애플리케이션 처리율이 반드시 100 Mbps가 아닌 이유는?
 3. 허가 없이 공용망 패킷을 캡처하면 안 되는 이유를 두 가지 말해 보세요.
+
+---
+
+[링크 계층 →](../02-link-layer/README.md)

@@ -1,11 +1,13 @@
 # 2. 효율적인 쿼리와 데이터 배치
 
+[데이터베이스 실습 목록](../README.md) · [전자책](../../../book/05-databases.md)
+
 ## 인덱스
 
 인덱스는 책 뒤의 찾아보기처럼 검색 키와 행 위치를 별도 구조로 유지합니다. 검색은 빨라질 수 있지만 저장 공간을 쓰고 INSERT/UPDATE/DELETE마다 함께 갱신해야 합니다. 선택도가 낮거나 작은 테이블, 인덱스 열을 함수로 감싼 조건에서는 사용되지 않을 수 있습니다.
 
 ```bash
-python3 02-query-design/query_plan.py
+python3 practice/part5-databases/02-query-design/query_plan.py
 ```
 
 실행 계획에서 `SCAN`과 `SEARCH ... USING INDEX`를 비교하세요. 시간 한 번만으로 결론을 내리지 말고 계획, 데이터 분포, 반복 측정을 함께 봐야 합니다.
@@ -19,7 +21,7 @@ python3 02-query-design/query_plan.py
 수직 분할은 열, 수평 분할은 행을 나눕니다. 파티션은 보통 같은 DB 시스템 안의 배치 단위이고, 샤딩은 수평 조각을 서로 다른 서버에 둡니다. 분산하면 한 서버의 부하는 줄일 수 있지만 교차 샤드 JOIN, 트랜잭션, 재배치, 장애 처리가 어려워집니다.
 
 ```bash
-python3 02-query-design/partitioning.py
+python3 practice/part5-databases/02-query-design/partitioning.py
 ```
 
 ## 변형 과제
@@ -33,3 +35,7 @@ python3 02-query-design/partitioning.py
 - 인덱스를 모든 열에 만들면 안 되는 이유는 무엇인가요?
 - LEFT JOIN에서 매칭되지 않은 오른쪽 열은 어떤 값인가요?
 - 파티셔닝과 샤딩의 가장 중요한 배치 차이는 무엇인가요?
+
+---
+
+[← 관계형 모델](../01-relational/README.md) · [NoSQL →](../03-nosql/README.md)

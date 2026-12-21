@@ -1,5 +1,7 @@
 # 05. 가상 메모리와 캐시
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 가상 메모리는 각 프로세스에 독립된 연속 주소 공간처럼 보이는 추상화를 주고, 운영체제와 하드웨어가 이를 실제 물리 메모리 프레임에 매핑합니다. 가상 주소를 페이지 번호와 오프셋으로 나눈 뒤 페이지 테이블에서 프레임 번호를 찾아 물리 주소를 만듭니다. TLB는 최근 주소 변환을 기억하는 작은 캐시입니다.
@@ -19,13 +21,13 @@ Copy-on-write(CoW)는 `fork` 직후 물리 페이지를 읽기 전용으로 공�
 ## 실행법
 
 ```bash
-python3 05-virtual-memory/address_translation.py
-python3 05-virtual-memory/demand_paging.py
-python3 05-virtual-memory/page_replacement.py
-python3 05-virtual-memory/page_replacement.py --frames 4 --references 1,2,3,4,1,2,5,1,2,3,4,5
-python3 05-virtual-memory/page_fault_observer.py
-python3 05-virtual-memory/cow_model.py
-python3 05-virtual-memory/cache_policies.py
+python3 practice/part2-operating-systems/05-virtual-memory/address_translation.py
+python3 practice/part2-operating-systems/05-virtual-memory/demand_paging.py
+python3 practice/part2-operating-systems/05-virtual-memory/page_replacement.py
+python3 practice/part2-operating-systems/05-virtual-memory/page_replacement.py --frames 4 --references 1,2,3,4,1,2,5,1,2,3,4,5
+python3 practice/part2-operating-systems/05-virtual-memory/page_fault_observer.py
+python3 practice/part2-operating-systems/05-virtual-memory/cow_model.py
+python3 practice/part2-operating-systems/05-virtual-memory/cache_policies.py
 ```
 
 ## 관찰 포인트
@@ -40,7 +42,7 @@ python3 05-virtual-memory/cache_policies.py
 ## 변형 과제
 
 1. 페이지 크기를 128, 512로 바꾸고 같은 가상 주소의 분해 결과를 비교하세요.
-2. 프레임 수를 2~6으로 바꾸며 각 교체 알고리즘의 폴트 표를 만드세요.
+2. 프레임 수를 2–6으로 바꾸며 각 교체 알고리즘의 폴트 표를 만드세요.
 3. 반복되는 작은 작업 집합과 큰 순차 스캔을 섞어 스래싱 경계를 찾아보세요.
 4. CoW 자식이 두 페이지 모두 쓴 뒤 참조 수를 검증하세요.
 5. 캐시 주소를 `0, 2, 4, 0`처럼 바꾸어 직접 매핑 충돌을 만드세요.
@@ -52,3 +54,7 @@ python3 05-virtual-memory/cache_policies.py
 - [ ] 수정 비트가 교체 비용 판단에 왜 필요한지 말할 수 있다.
 - [ ] 스래싱을 단순히 "메모리가 느림"이라고 부르면 부족한 이유를 말할 수 있다.
 - [ ] 시간 지역성과 공간 지역성의 예를 각각 들 수 있다.
+
+---
+
+[← 동기화](../04-synchronization/README.md) · [파일 시스템 →](../06-file-systems/README.md)

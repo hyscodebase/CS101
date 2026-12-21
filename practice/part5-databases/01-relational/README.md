@@ -1,5 +1,7 @@
 # 1. 관계형 모델과 CRUD
 
+[데이터베이스 실습 목록](../README.md) · [전자책](../../../book/05-databases.md)
+
 ## 학습 목표
 
 - 행, 열, 테이블, 스키마, DBMS의 관계를 설명한다.
@@ -14,8 +16,8 @@
 ## 실행과 관찰
 
 ```bash
-python3 01-relational/run_sql_labs.py
-python3 01-relational/constraint_lab.py
+python3 practice/part5-databases/01-relational/run_sql_labs.py
+python3 practice/part5-databases/01-relational/constraint_lab.py
 ```
 
 `constraint_lab.py`는 고의로 중복 기본 키와 없는 부모를 참조하는 외래 키를 넣어 봅니다. 오류를 무시하는 것이 아니라 예상한 오류인지 확인하는 것이 실습의 성공입니다. 이어서 계좌 이체의 중간 단계가 실패할 때 두 계좌 모두 원래 값으로 돌아오는지 관찰합니다.
@@ -35,3 +37,7 @@ python3 01-relational/constraint_lab.py
 - 기본 키와 UNIQUE의 공통점과 차이는 무엇인가요?
 - WHERE와 HAVING은 각각 어느 단계의 행/그룹을 거르나요?
 - 원자성과 일관성은 같은 말이 아닌 이유는 무엇인가요?
+
+---
+
+[쿼리 설계 →](../02-query-design/README.md)

@@ -1,5 +1,7 @@
 # 06. 파일과 파일 시스템
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 파일은 이름 붙은 바이트뿐 아니라 크기, 권한, 시각, 소유자, 저장 위치를 찾는 정보 같은 메타데이터를 가집니다. 디렉터리는 이름을 파일 식별 정보에 연결하는 특별한 자료구조로 볼 수 있습니다. 경로는 그 연결을 따라가는 표현이며, 절대 경로는 루트에서, 상대 경로는 현재 위치에서 시작합니다.
@@ -21,10 +23,10 @@
 ## 실행법
 
 ```bash
-python3 06-file-systems/metadata_walk.py
-python3 06-file-systems/allocation_models.py
-python3 06-file-systems/tiny_filesystem.py
-python3 06-file-systems/storage_dry_run.py
+python3 practice/part2-operating-systems/06-file-systems/metadata_walk.py
+python3 practice/part2-operating-systems/06-file-systems/allocation_models.py
+python3 practice/part2-operating-systems/06-file-systems/tiny_filesystem.py
+python3 practice/part2-operating-systems/06-file-systems/storage_dry_run.py
 ```
 
 마지막 프로그램은 명령을 출력만 합니다. `subprocess`, `os.system`, 셸 실행을 호출하지 않습니다.
@@ -51,3 +53,7 @@ python3 06-file-systems/storage_dry_run.py
 - [ ] 하드 링크와 심볼릭 링크가 대상을 찾는 방식을 구분할 수 있다.
 - [ ] 파티셔닝, 포맷, 마운트의 순서와 역할을 말할 수 있다.
 - [ ] 저널이 사용자 데이터의 최신 백업과 같은 것이 아닌 이유를 말할 수 있다.
+
+---
+
+[← 가상 메모리](../05-virtual-memory/README.md) · [컨테이너 →](../07-containers/README.md)
