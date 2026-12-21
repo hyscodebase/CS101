@@ -1,5 +1,7 @@
 # 06. 보조기억장치와 RAID
 
+[컴퓨터 구조 실습 목록](../README.md) · [전자책](../../../book/01-computer-architecture.md)
+
 ## 개념
 
 HDD는 회전하는 플래터의 트랙·섹터를 헤드가 읽으며, 접근 시간은 주로 탐색·회전 지연·전송 시간으로 나뉩니다. 플래시는 셀에 비트를 저장하고, 페이지 단위로 읽고 쓰며 더 큰 블록 단위로 지웁니다. SLC에서 QLC로 갈수록 셀당 비트와 용량 효율은 늘지만 일반적으로 수명·성능·신뢰성의 절충이 생깁니다.
@@ -44,3 +46,7 @@ python3 practice/part1-computer-architecture/06-storage/disk_scheduling.py --hea
 - [ ] RAID 1의 가용 용량과 RAID 5의 가용 용량을 계산할 수 있다.
 - [ ] 가장 적은 헤드 이동 정책이 항상 가장 공정하지는 않음을 설명할 수 있다.
 - [ ] “RAID는 백업이 아니다”의 이유를 말할 수 있다.
+
+---
+
+[← 메모리와 캐시](../05-memory-cache/README.md) · [GPU →](../07-parallel-gpu/README.md)

@@ -1,5 +1,7 @@
 # 04. 동기화와 교착상태
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 여러 실행 흐름이 같은 데이터를 읽고 바꾸면 명령의 엇갈림(interleaving)에 따라 결과가 달라질 수 있습니다. 공유 자원에 접근하는 민감한 코드가 임계 구역이고, 잘못된 결과가 실행 순서 경쟁에 좌우되는 현상이 레이스 컨디션입니다.
@@ -20,11 +22,11 @@
 ## 실행법
 
 ```bash
-python3 04-synchronization/race_and_lock.py
-python3 04-synchronization/producer_consumer.py
-python3 04-synchronization/semaphore_pool.py
-python3 04-synchronization/condition_monitor.py
-python3 04-synchronization/deadlock_lab.py
+python3 practice/part2-operating-systems/04-synchronization/race_and_lock.py
+python3 practice/part2-operating-systems/04-synchronization/producer_consumer.py
+python3 practice/part2-operating-systems/04-synchronization/semaphore_pool.py
+python3 practice/part2-operating-systems/04-synchronization/condition_monitor.py
+python3 practice/part2-operating-systems/04-synchronization/deadlock_lab.py
 ```
 
 모든 예제는 타임아웃을 사용하며 영원히 멈추도록 만든 코드는 포함하지 않습니다.
@@ -51,3 +53,7 @@ python3 04-synchronization/deadlock_lab.py
 - [ ] 뮤텍스와 카운팅 세마포어의 차이를 말할 수 있다.
 - [ ] 조건 변수의 `wait`가 락을 잠시 놓아야 하는 이유를 설명할 수 있다.
 - [ ] 교착상태의 네 필요조건과 각각을 깨는 방법을 하나씩 말할 수 있다.
+
+---
+
+[← CPU 스케줄링](../03-cpu-scheduling/README.md) · [가상 메모리 →](../05-virtual-memory/README.md)

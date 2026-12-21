@@ -1,5 +1,7 @@
 # 02. 네트워크 액세스 계층
 
+[네트워크 실습 목록](../README.md) · [전자책](../../../book/03-network.md)
+
 ## 개념
 
 Ethernet 프레임은 같은 LAN에서 데이터를 운반합니다. 허브 기반 반이중 환경에서는 여러 장치가 하나의 충돌 도메인을 공유해 CSMA/CD가 필요했지만, 현대의 스위치 기반 전이중 Ethernet에서는 충돌이 일반적으로 발생하지 않습니다. 스위치는 들어온 프레임의 출발지 MAC과 포트를 학습하고 목적지를 알면 해당 포트에만 전달합니다. VLAN은 한 물리 스위치를 논리적으로 분리된 브로드캐스트 도메인처럼 사용하게 합니다.
@@ -13,12 +15,12 @@ Ethernet 프레임은 같은 LAN에서 데이터를 운반합니다. 허브 기�
 
 ## 실행
 
-~~~bash
+```bash
 python3 practice/part3-network/02-link-layer/ethernet_frame.py
 python3 practice/part3-network/02-link-layer/csma_cd_sim.py
 python3 practice/part3-network/02-link-layer/learning_switch.py
 python3 practice/part3-network/02-link-layer/vlan_switch.py
-~~~
+```
 
 ## 관찰
 
@@ -38,3 +40,7 @@ python3 practice/part3-network/02-link-layer/vlan_switch.py
 1. 허브와 스위치가 목적지 프레임을 다루는 방식은 어떻게 다른가요?
 2. 브로드캐스트 도메인과 충돌 도메인은 같은 개념인가요?
 3. VLAN 간 통신에 네트워크 계층 장비가 필요한 이유는?
+
+---
+
+[← 네트워크 기초](../01-foundations/README.md) · [인터넷 계층 →](../03-internet-layer/README.md)

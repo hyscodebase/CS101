@@ -1,5 +1,7 @@
 # 07. 컨테이너
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 컨테이너는 애플리케이션이 보는 프로세스, 파일 시스템, 네트워크 등의 범위를 격리하고 자원 사용을 제한하는 운영체제 수준 가상화입니다. 일반적으로 같은 호스트 커널을 공유한다는 점이 각자 게스트 커널을 가진 VM과 다릅니다. 격리는 보안의 중요한 층이지만 자동으로 완전한 경계가 되는 것은 아니므로 권한과 이미지 출처를 함께 관리해야 합니다.
@@ -16,12 +18,14 @@
 ## 실행법
 
 ```bash
-python3 07-containers/container_model.py
-python3 07-containers/image_layers.py
-python3 07-containers/docker_dry_run.py
+python3 practice/part2-operating-systems/07-containers/container_model.py
+python3 practice/part2-operating-systems/07-containers/image_layers.py
+python3 practice/part2-operating-systems/07-containers/docker_dry_run.py
 ```
 
-Docker가 설치되어 있지 않아도 세 예제 모두 실행됩니다. `docker_dry_run.py`는 Docker 데몬에 접속하지 않고 명령 문자열만 출력합니다. 제공된 `Dockerfile`은 학습용이며 자동 빌드·pull을 하지 않습니다.
+Docker가 설치되어 있지 않아도 세 예제 모두 실행됩니다. `docker_dry_run.py`는 Docker 데몬에 접속하지 않고 명령 문자열만 출력합니다. 출력 예시의 `07-containers`는 `practice/part2-operating-systems/`를 기준으로 한 상대 경로입니다.
+
+실제 빌드 과정은 [`Dockerfile`](Dockerfile)에서 확인하세요. 이미지에 복사할 [예제 앱](hello_app.py)과 빌드에서 [제외할 파일](.dockerignore)을 비교해 보세요. 위 명령은 이미지를 빌드하거나 내려받지 않습니다.
 
 ## 관찰 포인트
 
@@ -44,3 +48,7 @@ Docker가 설치되어 있지 않아도 세 예제 모두 실행됩니다. `dock
 - [ ] 이미지와 실행 컨테이너의 차이를 설명할 수 있다.
 - [ ] 레지스트리와 오케스트레이터의 역할을 구분할 수 있다.
 - [ ] 컨테이너 격리와 최소 권한을 함께 적용해야 하는 이유를 말할 수 있다.
+
+---
+
+[← 파일 시스템](../06-file-systems/README.md) · [네트워크 실습 →](../../part3-network/README.md)

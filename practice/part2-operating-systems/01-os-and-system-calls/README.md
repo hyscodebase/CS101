@@ -1,5 +1,7 @@
 # 01. 운영체제와 시스템 콜
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 응용 프로그램은 CPU, 메모리, 파일, 장치를 마음대로 만지지 않습니다. 보통 사용자 모드에서 실행하다가 파일 읽기처럼 보호된 서비스가 필요할 때 시스템 콜을 통해 커널에 요청합니다. 커널은 권한과 인자를 확인하고 결과를 돌려줍니다. Python의 `open()`도 아래쪽에서는 운영체제의 파일 열기·읽기·닫기 기능으로 이어집니다.
@@ -16,16 +18,16 @@
 ## 실행법
 
 ```bash
-python3 01-os-and-system-calls/environment_report.py
-python3 01-os-and-system-calls/fd_roundtrip.py
-python3 01-os-and-system-calls/syscall_observer.py
+python3 practice/part2-operating-systems/01-os-and-system-calls/environment_report.py
+python3 practice/part2-operating-systems/01-os-and-system-calls/fd_roundtrip.py
+python3 practice/part2-operating-systems/01-os-and-system-calls/syscall_observer.py
 
 # 선택: C 컴파일러가 있을 때
-cc -Wall -Wextra -std=c11 01-os-and-system-calls/syscall_demo.c -o /tmp/cs101-syscall-demo
+cc -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L practice/part2-operating-systems/01-os-and-system-calls/syscall_demo.c -o /tmp/cs101-syscall-demo
 /tmp/cs101-syscall-demo
 
 # 선택: Linux에 strace가 이미 설치되어 있을 때만
-strace -c python3 01-os-and-system-calls/fd_roundtrip.py
+strace -c python3 practice/part2-operating-systems/01-os-and-system-calls/fd_roundtrip.py
 ```
 
 `strace` 설치에는 관리자 권한과 네트워크가 필요할 수 있으므로 이 저장소는 자동 설치하지 않습니다. macOS에서는 `strace` 대신 이 섹션의 관찰기와 Python 감사 훅을 사용합니다.
@@ -50,3 +52,7 @@ strace -c python3 01-os-and-system-calls/fd_roundtrip.py
 - [ ] 파일 디스크립터와 파일 이름의 차이를 설명할 수 있다.
 - [ ] 사용자 모드에서 커널 서비스로 넘어가는 예를 3개 들 수 있다.
 - [ ] VM과 컨테이너의 커널 공유 여부를 구분할 수 있다.
+
+---
+
+[프로세스와 스레드 →](../02-processes-and-threads/README.md)

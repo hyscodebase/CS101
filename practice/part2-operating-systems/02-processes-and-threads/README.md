@@ -1,5 +1,7 @@
 # 02. 프로세스와 스레드
 
+[운영체제 실습 목록](../README.md) · [전자책](../../../book/02-operating-systems.md)
+
 ## 개념
 
 프로그램은 디스크에 놓인 명령과 데이터이고, 프로세스는 그것이 실행되며 CPU 시간·가상 주소 공간·열린 파일 같은 자원을 받은 상태입니다. 커널은 PID, 레지스터 문맥, 상태, 스케줄링 정보 등을 관리합니다. 프로세스는 보통 생성, 준비, 실행, 대기, 종료의 상태를 오갑니다.
@@ -17,12 +19,12 @@
 ## 실행법
 
 ```bash
-python3 02-processes-and-threads/process_tree.py
-python3 02-processes-and-threads/process_lifecycle.py
-python3 02-processes-and-threads/threads_vs_processes.py
+python3 practice/part2-operating-systems/02-processes-and-threads/process_tree.py
+python3 practice/part2-operating-systems/02-processes-and-threads/process_lifecycle.py
+python3 practice/part2-operating-systems/02-processes-and-threads/threads_vs_processes.py
 
 # 선택: C 메모리 영역 관찰
-cc -Wall -Wextra -std=c11 02-processes-and-threads/memory_layout.c -o /tmp/cs101-memory
+cc -Wall -Wextra -std=c11 practice/part2-operating-systems/02-processes-and-threads/memory_layout.c -o /tmp/cs101-memory
 /tmp/cs101-memory
 ```
 
@@ -47,3 +49,7 @@ cc -Wall -Wextra -std=c11 02-processes-and-threads/memory_layout.c -o /tmp/cs101
 - [ ] 준비 상태와 대기 상태의 차이를 CPU 관점에서 말할 수 있다.
 - [ ] 스레드마다 독립인 것과 공유하는 것을 각각 2개 이상 말할 수 있다.
 - [ ] IPC가 필요한 이유를 설명할 수 있다.
+
+---
+
+[← 시스템 콜](../01-os-and-system-calls/README.md) · [CPU 스케줄링 →](../03-cpu-scheduling/README.md)

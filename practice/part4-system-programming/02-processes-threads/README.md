@@ -1,5 +1,7 @@
 # 2. 프로세스, 스레드, IPC
 
+[시스템 프로그래밍 실습 목록](../README.md) · [전자책](../../../book/04-system-programming.md)
+
 ## 핵심 모형
 
 프로세스는 독립된 주소 공간을 가진 실행 중인 프로그램이고, 스레드는 한 프로세스 안의 실행 흐름입니다. `fork`는 현재 프로세스의 논리적 복사본을 만들고, `exec`는 그 프로세스 안의 프로그램 이미지를 새 코드로 교체합니다. 부모는 `wait`로 자식의 종료 상태를 회수해야 합니다.
@@ -9,16 +11,15 @@
 ## 실행
 
 ```bash
-cd practice/part4-system-programming
-make
-./build/02-processes-threads/fork_wait
-./build/02-processes-threads/exec_child
-./build/02-processes-threads/threads
-./build/02-processes-threads/counter_sync
-./build/02-processes-threads/named_semaphore
-./build/02-processes-threads/shared_memory
-./build/02-processes-threads/pipe_ipc
-./build/02-processes-threads/signal_demo
+make -C practice/part4-system-programming
+./practice/part4-system-programming/build/02-processes-threads/fork_wait
+./practice/part4-system-programming/build/02-processes-threads/exec_child
+./practice/part4-system-programming/build/02-processes-threads/threads
+./practice/part4-system-programming/build/02-processes-threads/counter_sync
+./practice/part4-system-programming/build/02-processes-threads/named_semaphore
+./practice/part4-system-programming/build/02-processes-threads/shared_memory
+./practice/part4-system-programming/build/02-processes-threads/pipe_ipc
+./practice/part4-system-programming/build/02-processes-threads/signal_demo
 ```
 
 출력 순서는 스케줄링에 따라 일부 달라질 수 있습니다. 순서가 바뀌는 것과 값의 정확성이 깨지는 것을 구분하세요.
@@ -35,3 +36,7 @@ make
 - `fork` 반환값만으로 부모와 자식을 어떻게 구분하나요?
 - 스레드는 무엇을 공유하고 무엇을 각자 가지나요?
 - 파이프의 사용하지 않는 끝을 닫지 않으면 EOF 관찰이 늦어지는 이유는 무엇인가요?
+
+---
+
+[← 파일 API](../01-files/README.md) · [소켓 →](../03-sockets/README.md)

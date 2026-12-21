@@ -1,11 +1,15 @@
 # 부록. 기술면접 TOP 50 말하기 실습
 
+[코스 지도](../../README.md) · [면접 워크북](../../book/06-interview-workbook.md) · [채점 기록지](score-sheet.md)
+
 면접 답안을 통째로 외우지 않습니다. 먼저 질문만 보고 60초 동안 답한 뒤, 핵심 단서로 빠진 연결을 확인합니다. 같은 개념의 실제 코드를 가리킬 수 있으면 암기보다 훨씬 강한 답이 됩니다.
 
 ## 실행
 
+[퀴즈 프로그램](quiz.py)은 저장소 루트에서 실행합니다. 첫 명령은 답변 후 Enter를 누르면 핵심 단서를 보여 줍니다.
+
 ```bash
-python3 practice/appendix-interview/quiz.py --count 5
+python3 practice/appendix-interview/quiz.py --count 5 --reveal
 python3 practice/appendix-interview/quiz.py --category network --count 10
 python3 practice/appendix-interview/quiz.py --count 3 --seed 42 --reveal --non-interactive
 python3 practice/appendix-interview/quiz.py --list-categories
@@ -18,7 +22,7 @@ python3 practice/appendix-interview/quiz.py --list-categories
 3. 비교/트레이드오프: 자주 혼동하는 개념과 무엇이 다른지 말합니다.
 4. 예: 이 저장소에서 실행한 실습이나 실제 사례를 하나 연결합니다.
 
-## 자가 채점(각 0~2점, 총 10점)
+## 자가 채점(각 0–2점, 총 10점)
 
 | 항목 | 0점 | 1점 | 2점 |
 |---|---|---|---|
@@ -32,8 +36,8 @@ python3 practice/appendix-interview/quiz.py --list-categories
 
 ## 범위
 
-- 1~20: 컴퓨터 구조, 운영체제, 시스템 프로그래밍
-- 21~40: 네트워크와 HTTP
-- 41~50: 데이터베이스
+- 1–20: 컴퓨터 구조, 운영체제, 시스템 프로그래밍
+- 21–40: 네트워크와 HTTP
+- 41–50: 데이터베이스
 
-질문은 `questions.json`에 있으며, 원본 5개 면접 PDF의 50개 주제를 모두 포함합니다. 단서는 모범답안 전문이 아니라 스스로 답을 복구하기 위한 핵심어입니다.
+질문은 [`questions.json`](questions.json)에 있으며, 원본 5개 면접 PDF의 50개 주제를 모두 포함합니다. 단서는 모범답안 전문이 아니라 스스로 답을 복구하기 위한 핵심어입니다.
